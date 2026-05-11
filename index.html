@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHive — Library & Bookshop Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ====== LOGIN PAGE ====== -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-wrapper">
+      <div class="login-brand">
+        <div class="brand-logo">📚</div>
+        <h1>BookHive</h1>
+        <p class="brand-tag">Multi-Branch Library &amp; Bookshop Management</p>
+        <ul class="brand-features">
+          <li>📖 Manage Books, Authors &amp; Translators</li>
+          <li>🏬 Multi-Branch &amp; Sub-Branch Control</li>
+          <li>👥 Role-Based Staff &amp; Permissions</li>
+          <li>🧾 POS Sales, Stock &amp; Event Tracking</li>
+          <li>📊 Real-time Reports &amp; Activity Logs</li>
+        </ul>
+      </div>
+
+      <div class="login-card">
+        <h2>Sign in to your account</h2>
+        <p class="muted">Welcome back. Please enter your credentials.</p>
+
+        <form id="loginForm" class="form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div id="loginError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="muted small">Try a demo account:</p>
+          <div class="demo-grid">
+            <button class="demo-btn" data-email="superadmin@example.com" data-password="123456">
+              <strong>Super Admin</strong>
+              <span>superadmin@example.com</span>
+            </button>
+            <button class="demo-btn" data-email="branchadmin@example.com" data-password="123456">
+              <strong>Branch Admin</strong>
+              <span>branchadmin@example.com</span>
+            </button>
+            <button class="demo-btn" data-email="subadmin@example.com" data-password="123456">
+              <strong>Sub-Branch Admin</strong>
+              <span>subadmin@example.com</span>
+            </button>
+            <button class="demo-btn" data-email="staff@example.com" data-password="123456">
+              <strong>Staff</strong>
+              <span>staff@example.com</span>
+            </button>
+          </div>
+          <p class="muted small">Password for all demo accounts: <strong>123456</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DASHBOARD APP ====== -->
+  <section id="appScreen" class="app hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo small">📚</div>
+          <span class="brand-name">BookHive</span>
+        </div>
+        <button id="sidebarCloseBtn" class="icon-btn mobile-only" title="Close menu">✕</button>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav">
+        <!-- Items injected by app.js -->
+      </nav>
+      <div class="sidebar-footer">
+        <div id="sidebarUserCard" class="user-card"></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggle" class="icon-btn mobile-only" title="Open menu">☰</button>
+          <h2 id="pageTitle" class="page-title">Dashboard</h2>
+        </div>
+        <div class="topbar-center">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="globalSearch" type="text" placeholder="Search anything..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="themeToggle" class="icon-btn" title="Toggle theme">🌓</button>
+          <div class="user-mini">
+            <div class="user-mini-info">
+              <span id="topbarUserName" class="user-mini-name">User</span>
+              <span id="topbarUserBranch" class="user-mini-branch">Branch</span>
+            </div>
+            <span id="topbarUserRole" class="role-badge role-badge-mini">Role</span>
+          </div>
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <main id="pageContent" class="page-content">
+        <!-- Injected by page modules -->
+      </main>
+
+      <footer class="app-footer">
+        <span>© <span id="footerYear"></span> BookHive Management System — University Project Demo</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ====== MODAL CONTAINER ====== -->
+  <div id="modalRoot" class="modal-root hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button class="icon-btn" data-close-modal title="Close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ====== CONFIRM MODAL ====== -->
+  <div id="confirmRoot" class="modal-root hidden">
+    <div class="modal-backdrop" data-close-confirm></div>
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Are you sure?</h3>
+        <button class="icon-btn" data-close-confirm title="Close">✕</button>
+      </div>
+      <div id="confirmBody" class="modal-body">
+        <p>This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancel" class="btn btn-outline">Cancel</button>
+        <button id="confirmOk" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TOASTS ====== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ====== JS ====== -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/staff.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/authors.js"></script>
+  <script src="js/translators.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/members.js"></script>
+  <script src="js/bookings.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/sales.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/logs.js"></script>
+</body>
+</html>
